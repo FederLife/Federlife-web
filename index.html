@@ -737,6 +737,15 @@
       body .fact strong { margin: 0; }
     }
 
+    /* logo FLC grande; el encabezado se compacta al bajar */
+    body .brand img { height: 84px; max-width: 94vw; transition: height .45s cubic-bezier(.16,1,.3,1); }
+    body .topbar-row { transition: padding .45s cubic-bezier(.16,1,.3,1); }
+    @media (min-width: 640px) { body .brand img { height: 120px; } }
+    @media (min-width: 960px) { body .brand img { height: 150px; } }
+    body .topbar.compacta .brand img { height: 52px; }
+    body .topbar.compacta .topbar-row { padding-top: var(--e1); padding-bottom: var(--e1); }
+    @media (min-width: 960px) { body .topbar.compacta .brand img { height: 64px; } }
+
     /* ── MODO CORREDORES (rediseño, fondo navy) ── */
     .mc-overlay {
       display: none; position: fixed; inset: 0; z-index: 9999;
@@ -2511,6 +2520,19 @@ _Enviado desde federlifeconsulting.com_`;
         });
       }
     }
+
+    // ── ENCABEZADO: logo grande arriba, compacto al bajar ──
+    (function () {
+      const bar = document.querySelector('.topbar');
+      let comp = false;
+      function revisar() {
+        const alcanza = document.documentElement.scrollHeight - window.innerHeight > 320; // evita saltos en páginas cortas
+        const c = comp ? window.scrollY > 20 : (window.scrollY > 80 && alcanza);
+        if (c !== comp) { comp = c; bar.classList.toggle('compacta', c); setTimeout(function () { moverIndicador(false); }, 460); }
+      }
+      window.addEventListener('scroll', revisar, { passive: true });
+      revisar();
+    })();
 
     // ── EFECTO DE ONDA AL TOCAR ──
     document.addEventListener('pointerdown', e => {
