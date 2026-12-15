@@ -113,7 +113,7 @@ body .correo-menu .solo-tactil{display:none}
 .correo-aviso:empty{display:none}
 @media (max-width:639px){.correo{position:static}}
 .correo-dirs{margin:2px 8px 4px;padding-top:10px;border-top:1px solid rgba(201,168,76,.25);font-size:.85rem;line-height:1.6;color:var(--gold-light);text-align:center;white-space:nowrap;user-select:all;-webkit-user-select:all}
-@media (hover:none) and (pointer:coarse){body .correo-menu .solo-pc{display:none}body .correo-menu .solo-tactil{display:flex}}
+@media (hover:none) and (pointer:coarse){body .correo-menu .solo-tactil{display:flex}}
 /* imagen de Trabajá con nosotros */
 .lugar{display:block;width:100%;max-width:720px;margin:0 auto var(--e4);padding:0;overflow:hidden;border:1px solid rgba(201,168,76,.4);border-radius:16px;background:none;cursor:pointer}
 .lugar img{display:block;width:100%;height:auto}
@@ -1722,8 +1722,8 @@ _Enviado desde federlifeconsulting.com_`;
           window.removeEventListener('pagehide', marcar);
           document.removeEventListener('visibilitychange', marcar);
           if (salio || document.hidden) { abrir(false); return; }
-          aviso.textContent = 'Tu celular no abrió ninguna app de correo. Copiá las direcciones y escribinos desde tu correo.';
-          copiar.focus({ preventScroll: true });
+          aviso.textContent = 'No se abrió ninguna app de correo. Probá con Gmail u Outlook, o copiá las direcciones.';
+          menu.querySelector('a.solo-pc').focus({ preventScroll: true });
         }, 1500);
       });
       copiar.addEventListener('click', async function () {
